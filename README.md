@@ -1,5 +1,15 @@
 # KV Cache 池化性能看板
 
+[在线查看](https://zouyida2052.github.io/kv-pooling-benchmark/) · [贡献数据](https://github.com/zouyida2052/kv-pooling-benchmark/issues/new?template=benchmark.yml)
+
+## 提交测试结果
+
+1. 登录 GitHub，点击看板右上角的「贡献数据」，填写测试配置和各场景实测值。一个配置填一份表单，多轮可分行填写。只填已测试的场景。
+2. 提交后内容会立即公开。请只提供获准公开的数据，勿附内部链接、账号、路径、凭据或原始日志。
+3. 维护者核对后录入 data.js，提交到 main，Pages 发布后看板更新。Issue 不会自动写入看板。
+
+熟悉 GitHub 的贡献者也可以 Fork 仓库，按下方说明编辑 data.js，本地检查后提交 Pull Request。维护者可用新的 batch 区分独立贡献，在 PR 中记录来源 Issue，核对基线、卡数、命中率和数据集条数后合并。
+
 下载仓库 ZIP，解压后双击 index.html。无须安装、构建或联网。请仅在授权范围内分享仓库及导出的文件。
 
 ## 使用

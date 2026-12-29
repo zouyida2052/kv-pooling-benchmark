@@ -1,0 +1,52 @@
+name: 贡献性能数据
+description: 提交同一配置下的一轮或多轮 KV 池化测试结果
+title: "[性能数据] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交后所有内容立即公开。** 仅填写允许公开的测试数据，不要粘贴内部链接、原始日志、真实姓名、IP、脚本或凭据。维护者核对后才会更新看板。
+        标题请补充模型、产品形态和后端。每份表单对应一组配置。
+  - type: input
+    id: environment
+    attributes:
+      label: 模型、产品形态、组网、后端
+      placeholder: 模型 / A5 Pod / UB / Mooncake
+    validations:
+      required: true
+  - type: input
+    id: deployment
+    attributes:
+      label: 部署方式、并行策略、实际 P 卡数
+      placeholder: 1P1D / P DP8 TP1 / D DP8 TP1 / 8 张 P 卡
+    validations:
+      required: true
+  - type: input
+    id: workload
+    attributes:
+      label: 输入输出、并发、Chunk、数据集条数、请求数
+      placeholder: 128K/1 / 并发 32 / Chunk 16K / 数据集 128 条 / 请求 128 个
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 实测结果
+      description: |
+        填总 Input TPS（未除 P 卡数）。每行一轮一个场景。未测项不用填，多前缀数应等于并发数。
+        A 关闭池化及 Prefix Cache，0% 命中。B 单前缀池化，90% 命中。
+        C 单前缀 HBM，仅开 Prefix Cache。D 多前缀 DRAM，关闭 SSD。E 多前缀混合命中，开启 SSD。
+        B、D、E 均关闭 Prefix Cache。B 至 E 目标命中率为 90%。E 必填 SSD 命中 Token 占总命中 Token 的比例。
+      placeholder: |
+        轮次 / 场景 / 总 Input TPS / 前缀数 / 实测命中率 / SSD 占比（仅 E）
+        1 / C / … / 1 / …% / —
+        1 / D / … / 32 / …% / —
+    validations:
+      required: true
+  - type: checkboxes
+    id: publish
+    attributes:
+      label: 公开确认
+      options:
+        - label: 我已确认这些数据可以公开，并同意将其展示在看板中。
+          required: true
