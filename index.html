@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KV Cache 池化性能 · Ascend Benchmark</title>
+<link rel="stylesheet" href="style.css">
+<header><div><b><i>▰</i> Ascend Benchmark</b><span>推理性能 / KV Cache</span><a href="https://github.com/zouyida2052/kv-pooling-benchmark">GitHub ↗</a></div></header>
+<main>
+<h1>KV Cache 池化性能</h1>
+<div id="filters"></div>
+<div id="cards"></div>
+<details class="rules"><summary>测试口径与计算公式</summary>
+<p>按各组实际 P 卡数折算单卡 Input TPS。A3、A5 目标相同。池化组均关闭 Prefix Cache。输入 128K，多前缀数等于并发数，数据集条数为并发数的 4 倍。请求数与数据集条数分别记录。</p>
+<p>① B / A ≥ 8×　A 无池化、无 Prefix Cache、0% 命中。B 单前缀池化命中 90%。</p>
+<p>② 1 − D / C ≤ 5%　C 仅开启 Prefix Cache，单前缀 HBM 命中 90%。D 多前缀 DRAM 命中 90%，关闭 SSD。</p>
+<p>③ 1 − E / C ≤ 15%　E 多前缀混合命中 90%，SSD 命中 Token 数占总命中 Token 数的比例须大于 0 且不超过 20%。</p>
+<p>按同配置、同轮次配对，最优值逐项独立选取。使用未舍入值判定。绿色与红色仅表示数值是否满足目标，带 * 的结果需核实测试条件。</p>
+</details>
+<section><nav><h2 id="heading">性能汇总</h2><button id="all">全部指标</button><button id="best">仅看各项最优</button><button id="export">导出 CSV</button></nav>
+<div class="scroll" id="grid"></div><footer id="note"></footer></section>
+<details class="raw"><summary id="rawTitle"></summary><div class="scroll" id="raw"></div></details>
+</main>
+<script src="data.js"></script><script src="app.js"></script></html>
